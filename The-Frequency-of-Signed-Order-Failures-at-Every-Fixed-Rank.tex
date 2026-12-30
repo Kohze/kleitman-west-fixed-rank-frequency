@@ -11,7 +11,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}Signed-order failures at fixed rank}
 \fancyhead[R]{\small\color{sea}Kleitman--West problem}
-\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.0.0\quad 30 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.1.0\quad 30 December 2026}
 \fancyfoot[R]{\color{ink}\thepage}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -44,7 +44,7 @@
 {\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
 {\small\textsuperscript{2}Cornell University}\\[2pt]
 {\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
-\date{\small 30 December 2026\vspace{-5pt}}
+\date{\small\color{sea}Research preprint v1.1.0\quad 30 December 2026\vspace{-5pt}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -855,7 +855,7 @@ simultaneously.
 \end{proof}
 
 \section{Checks and scope}
-The following are outward bounds from \href{https://github.com/Kohze/kleitman-west-fixed-rank-frequency/blob/v1.0.0/checks/allfreq.py}{\texttt{allfreq.py}}
+The following are outward bounds from \href{https://github.com/Kohze/kleitman-west-fixed-rank-frequency/blob/v1.1.0/checks/allfreq.py}{\texttt{allfreq.py}}
 for the coefficients in \eqref{constants}, conditional on
 the written counting theorem.
 \begin{center}
@@ -889,7 +889,7 @@ The same script checks $140$ choices of parameters in ranks
 four to six, counting actual adjacencies for the two full-row
 models, including contacts of double exterior words with
 both rows. Lean 4.34.1 checks $19$ declarations in
-\href{https://github.com/Kohze/kleitman-west-fixed-rank-frequency/blob/v1.0.0/lean/AllFrequency.lean}{\texttt{AllFrequency.lean}}, covering selected spectral
+\href{https://github.com/Kohze/kleitman-west-fixed-rank-frequency/blob/v1.1.0/lean/AllFrequency.lean}{\texttt{AllFrequency.lean}}, covering selected spectral
 identities, degree accounting, insertion and polynomial
 calculations. These checks do not formalize the concentration,
 limiting arguments or the full theorems. No bound uniform in
@@ -898,10 +898,10 @@ rank or explicit threshold dimension is asserted.
 No priority claim is made.
 
 \section*{Sources and verification}
-The \href{https://github.com/Kohze/kleitman-west-fixed-rank-frequency/releases/tag/v1.0.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-fixed-rank-frequency/blob/v1.0.0/The-Frequency-of-Signed-Order-Failures-at-Every-Fixed-Rank.tex}{\LaTeX{} source},
-\href{https://github.com/Kohze/kleitman-west-fixed-rank-frequency/blob/v1.0.0/README.md}{reproduction instructions}, numerical evidence and a
-\href{https://github.com/Kohze/kleitman-west-fixed-rank-frequency/blob/v1.0.0/checks/replay.py}{Lean replay script}. The
-\href{https://github.com/Kohze/kleitman-west-fixed-rank-frequency/blob/v1.0.0/evidence/lean.txt}{kernel log} records the checks of selected
+The \href{https://github.com/Kohze/kleitman-west-fixed-rank-frequency/releases/tag/v1.1.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-fixed-rank-frequency/blob/v1.1.0/The-Frequency-of-Signed-Order-Failures-at-Every-Fixed-Rank.tex}{\LaTeX{} source},
+\href{https://github.com/Kohze/kleitman-west-fixed-rank-frequency/blob/v1.1.0/README.md}{reproduction instructions}, numerical evidence and a
+\href{https://github.com/Kohze/kleitman-west-fixed-rank-frequency/blob/v1.1.0/checks/replay.py}{Lean replay script}. The
+\href{https://github.com/Kohze/kleitman-west-fixed-rank-frequency/blob/v1.1.0/evidence/lean.txt}{kernel log} records the checks of selected
 declarations. The main theorems rely on the written proofs.
 
 \section*{Generative AI disclosure}
@@ -913,16 +913,13 @@ OpenAI Codex contributed substantially to the mathematical development, checking
 maximal number of adjacent pairs of edges}}, Acta Math. Acad.
 Sci. Hungar. \textbf{32} (1978), 97--120.
 \bibitem{Dense} R. Gounder and S. Schmidt, \emph{Exact recursion
-at positive density in the Kleitman--West problem}, companion
-preprint, 30 December 2026.
+at positive density in the Kleitman--West problem}, \href{https://github.com/Kohze/kleitman-west-dense-recursion/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \bibitem{Rows} R. Gounder and S. Schmidt, \emph{Repeated failures
-of signed orders at positive density}, companion preprint,
-30 December 2026.
+of signed orders at positive density}, \href{https://github.com/Kohze/kleitman-west-repeated-failures/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \bibitem{Triples} R. Gounder and S. Schmidt, \emph{The Kleitman--West
-problem for triples}, companion preprint, 30 December 2026.
+problem for triples}, \href{https://github.com/Kohze/kleitman-west-triples/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \bibitem{Frequency} R. Gounder and S. Schmidt, \emph{How often
-signed orders fail for triples}, companion preprint, 30 December
-2026.
+signed orders fail for triples}, \href{https://github.com/Kohze/kleitman-west-triples-frequency/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \bibitem{Quadratic} R. Gounder and S. Schmidt,
 \href{https://github.com/Kohze/kleitman-west-uniform-quadratic-range/releases/tag/v1.0.0}{\emph{The Kleitman--West problem in a uniform quadratic range}},
 preprint, version 1.0.0, 30 December 2026.

@@ -1,21 +1,25 @@
 # The frequency of signed-order failures at every fixed rank
 
 **Robin Gounder** (Vaionex Corporation) and **Samuel Schmidt** (Vaionex Corporation and Cornell University)  
-Research preprint · 30 December 2026 · [v1.0.0](https://github.com/Kohze/kleitman-west-fixed-rank-frequency/releases/tag/v1.0.0) · [Correspondence](mailto:robin@vaionex.com)
+Research preprint · 30 December 2026 · [v1.1.0](https://github.com/Kohze/kleitman-west-fixed-rank-frequency/releases/tag/v1.1.0) · [Correspondence](mailto:robin@vaionex.com)
 
-[PDF](https://github.com/Kohze/kleitman-west-fixed-rank-frequency/releases/download/v1.0.0/The-Frequency-of-Signed-Order-Failures-at-Every-Fixed-Rank.pdf) · [LaTeX](https://github.com/Kohze/kleitman-west-fixed-rank-frequency/blob/v1.0.0/The-Frequency-of-Signed-Order-Failures-at-Every-Fixed-Rank.tex) · [BibTeX](https://github.com/Kohze/kleitman-west-fixed-rank-frequency/blob/v1.0.0/The-Frequency-of-Signed-Order-Failures-at-Every-Fixed-Rank.bib) · [Download all files](https://github.com/Kohze/kleitman-west-fixed-rank-frequency/releases/download/v1.0.0/The-Frequency-of-Signed-Order-Failures-at-Every-Fixed-Rank-source.zip)
+[PDF](https://github.com/Kohze/kleitman-west-fixed-rank-frequency/releases/download/v1.1.0/The-Frequency-of-Signed-Order-Failures-at-Every-Fixed-Rank.pdf) · [LaTeX](https://github.com/Kohze/kleitman-west-fixed-rank-frequency/blob/v1.1.0/The-Frequency-of-Signed-Order-Failures-at-Every-Fixed-Rank.tex) · [BibTeX](https://github.com/Kohze/kleitman-west-fixed-rank-frequency/blob/v1.1.0/The-Frequency-of-Signed-Order-Failures-at-Every-Fixed-Rank.bib) · [Download all files](https://github.com/Kohze/kleitman-west-fixed-rank-frequency/releases/download/v1.1.0/The-Frequency-of-Signed-Order-Failures-at-Every-Fixed-Rank-source.zip)
 
 For every fixed rank r at least three, we derive an asymptotic formula of order n to the power r−1/3 for the number of cardinalities in the Johnson graph having no optimal signed lexicographic segment. An explicit recurrence for the coefficient separates failures inherited from the preceding rank and new ones near complete families.
 
 The argument uses fixed-rank asymptotics and the companion papers on exact dense recursion, near-complete families and triples. The threshold on dimension is asymptotic and depends on rank. The coefficient is not asserted to apply to growing ranks.
 
+## Changes in v1.1.0
+
+Links the fixed-rank frequency argument to the revised companion papers. [Previous edition](https://github.com/Kohze/kleitman-west-fixed-rank-frequency/releases/tag/v1.0.0).
+
 ## Formal checks
 
 The checks cover selected spectral identities, contact counts, insertion comparisons and cubic terms. The concentration and limiting arguments and the full theorems are written proofs.
 
-[AllFrequency.lean](https://github.com/Kohze/kleitman-west-fixed-rank-frequency/blob/v1.0.0/lean/AllFrequency.lean) (19)
+[AllFrequency.lean](https://github.com/Kohze/kleitman-west-fixed-rank-frequency/blob/v1.1.0/lean/AllFrequency.lean) (19)
 
-The [Lean log](https://github.com/Kohze/kleitman-west-fixed-rank-frequency/blob/v1.0.0/evidence/lean.txt) records 19 axiom reports, module source hashes and the kernel replay. The formalized declarations cover selected steps.
+The [Lean log](https://github.com/Kohze/kleitman-west-fixed-rank-frequency/blob/v1.1.0/evidence/lean.txt) records 19 axiom reports, module source hashes and the kernel replay. The formalized declarations cover selected steps.
 
 ## Reproduce the checks
 
