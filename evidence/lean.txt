@@ -1,0 +1,25 @@
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+cfe13c1ca364c585db11a11eef8e581414d2e323723573f250199877b93aca3f  AllFrequency.lean
+'AllFrequency.adjacencyFlag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllFrequency.spectralLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllFrequency.spectralEstimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllFrequency.missingCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllFrequency.rowContribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllFrequency.centerCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllFrequency.rowComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllFrequency.missingPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllFrequency.peelPenalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllFrequency.insertionGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllFrequency.insertionGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllFrequency.baseCorrection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllFrequency.oddTerms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllFrequency.cubicTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllFrequency.cubicScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllFrequency.frequencyExponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllFrequency.graphPhase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllFrequency.derivativeCancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllFrequency.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+replaying CubeReview.AllFrequency
+Exit status 0

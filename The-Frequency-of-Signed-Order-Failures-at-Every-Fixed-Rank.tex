@@ -1,0 +1,932 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools,newtxtext,newtxmath,microtype}
+\usepackage{xcolor,booktabs,fancyhdr,graphicx}
+\definecolor{ink}{HTML}{12344D}
+\definecolor{sea}{HTML}{076660}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdfauthor={Robin Gounder and Samuel Schmidt},
+ pdftitle={The frequency of signed-order failures at every fixed rank}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Signed-order failures at fixed rank}
+\fancyhead[R]{\small\color{sea}Kleitman--West problem}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.0.0\quad 30 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\B}[1]{\binom{#1}{2}}
+\newcommand{\e}{\mathrm e}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{2pt plus 1pt}
+\raggedbottom
+\newcommand{\U}{\mathcal U}
+\newcommand{\M}{\mathcal M}
+\newcommand{\D}{\mathcal D}
+\newcommand{\av}{\overline d}
+\newcommand{\set}[2]{\binom{#1}{#2}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cl}[1]{\mathcal C(#1)}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\sym}{\mathbin{\triangle}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\vol}[2]{\binom{#1}{#2}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{\vspace{-30pt}\bfseries\color{ink}The frequency of signed-order failures\\at every fixed rank}
+\author{Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\\[4pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
+{\small\textsuperscript{2}Cornell University}\\[2pt]
+{\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{\small 30 December 2026\vspace{-5pt}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix $r\ge3$. We give an asymptotic formula for the number of
+sizes at which every signed lexicographic segment in $J(n,r)$
+has fewer edges than the unrestricted optimum. It is
+$(\lambda_r+o(1))n^{r-1/3}$ with an explicit positive
+coefficient. The coefficient has two contributions. Some failures
+are inherited from a link of rank $r-1$. Others occur when the
+extra words above a complete family concentrate on an inner
+letter instead of an exterior letter. We prove a concentration
+and insertion estimate for sparse families and then compare two
+rounded binomial profiles. The proof uses Zeng's fixed-rank
+asymptotics and companion results on dense recursion and triples.
+\end{abstract}
+
+\section{The count}
+In $J(n,r)$ two $r$-sets are adjacent if they differ by one
+exchange. For $X\subseteq\binom{[n]}r$ let $e(X)$ count induced
+edges. Write $M_r(n,m)$ for the maximum at size $m$. A signed
+lexicographic order chooses a priority list of the coordinates
+and a preferred membership bit at each. Call a size bad when no
+initial segment of such an order attains the maximum. Let
+$F_r(n)$ count bad sizes. Reversing the order and complementing
+the family preserves badness by regularity.
+
+For $j\ge1$ put
+\[
+ f_j(x)=\max\{x^{1+1/j},2x-1+(1-x)^{1+1/j}\},
+ \qquad h_j(x)=x-f_j(x)\quad(0\le x\le1).
+\]
+Set $\lambda_2=0$ and for $r\ge3$ define
+\begin{align}
+ a_r&=2^{-1/r},\qquad \nu_r=r-1/3,\notag\\
+ d_r&=\frac{(3/r)^{1/3}}{(r-2)!}
+ \int_0^1\int_0^1 (h_{r-2}(v)-h_{r-2}(w))_+^{1/3}\,dv\,dw,\notag\\
+ \lambda_r&=\frac{2(1-a_r^{\nu_r})}{\nu_r}
+               (\lambda_{r-1}+d_r).\label{constants}
+\end{align}
+Here $x_+=\max(x,0)$. Strict positivity follows since $h_j$
+is continuous and nonconstant.
+
+\begin{theorem}\label{main}
+At every fixed rank $r\ge3$,
+\[
+ F_r(n)=(\lambda_r+o(1)) n^{\nu_r}.
+\]
+Moreover the fraction of these failures at densities below
+$\delta$ or above $1-\delta$ tends to zero in the iterated
+limit of upper limits in $n$ followed by $\delta\downarrow0$.
+\end{theorem}
+
+At rank two Ahlswede and Katona \cite{AK} give signed optima
+at all sizes. The triples case follows also from
+\cite{Frequency}, where the higher-rank lower bound counts
+inherited failures alone. In \eqref{constants} the term
+$d_r$ measures additional failures created at rank $r$.
+The new sizes lie within order $n^{r-4/3}$ above binomial
+sizes or at their complements. We will not assume that a
+particular additional construction fits close to density one.
+
+\paragraph{Strategy.}
+At each binomial interval write the upper candidate as a complete
+family together with an optimization on the remaining words.
+For an interior fraction of the interval the dense recursion
+theorem \cite{Dense} already makes this smaller optimization a
+link. The difficult case is a fraction tending to zero. At its
+lower end, the exterior words are sparse and have a bonus for
+using just one exterior letter. We show that when the number of
+large rows exceeds the square root scale, a family competitive
+to the second order must have a common letter on almost all its
+words. Correcting a small exceptional set then costs a positive
+amount per word. At the upper end we use the corresponding
+unweighted argument. The proof of these sparse estimates occupies
+Sections 2--6.
+
+\section{Tools and notation}
+For a ground set $A$ of $k$ letters let $\cl A=\binom Ar$,
+with rank clear from context. Introduce $d$ exterior letters,
+so $n=k+d$. For $Y$ outside $\cl A$ write
+\[
+ c=k-r+1,\qquad
+ \Phi(Y)=e(Y)+e(Y,\cl A)-c|Y|=e(Y)-c z ,
+\]
+where $z$ counts the words having at least two exterior letters.
+Let $P_r(k,d,y)$ be the largest $\Phi(Y)$ at size $y$. Our
+first argument is the actual inner ground size. For the unweighted
+problem all letters are inner and the score is $e(Y)$ on
+$\binom Ar$. All ranks are fixed. In exterior estimates we assume
+$d\ge1$ and $\liminf k/(k+d)\ge a_r$, unless stated otherwise.
+Constant changes in ground sizes are harmless for this condition.
+
+\begin{lemma}[Two elementary comparisons]\label{basic}
+For all feasible sizes,
+\begin{equation}\label{super}
+ M_l(k,s+t)\ge M_l(k,s)+M_l(k,t).
+\end{equation}
+For $l\ge2$ fixed and $v=o(k^l)$ one has
+\begin{equation}\label{dim}
+ M_l(k,v)-M_l(k-1,v)\le(l-1+o(1))v .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Start with the two optimizers. By a permutation send a member
+of the smaller family outside the larger if both are nonempty.
+Replace the two by their union and intersection. The sum of
+edge counts does not decrease, and the smaller size decreases
+strictly. Iterate to prove \eqref{super}.
+
+Shift an optimizer at size $v$ by \cite[Lemma 3.1]{Zeng}.
+Each word meets an initial interval of $o(k)$ letters, since a
+word with smallest letter $i$ forces all $l$-sets on $[i]$
+when $i\ge l$. By shiftedness the last letter occurs least,
+hence in $b\le(l-1+o(1))v/k$ words. The score is at most
+\[
+ M_l(k-1,v-b)+M_{l-1}(k-1,b)+(k-l)b .
+\]
+Here $b=o(k^{l-1})$. At this size the two ranks $l-1,l$
+have maxima differing by $o(kb)$ by the sparse-scale estimate
+below. Substitution and \eqref{super} prove \eqref{dim}.
+\end{proof}
+
+\paragraph{Scale estimates used.}
+We use the following consequences of \cite[Theorem 1.1]{Zeng}
+as written out in \cite[Section 3]{Dense}. For ground size $k$
+and $y=\Omega(k^j)$, $y=o(k^{j+1})$ in any fixed rank
+$l\ge j\ge1$, write
+\begin{equation}\label{scale}
+ S=k^j/j!,\quad q=y/S,\qquad
+ 2M_l(k,y)=jk\{y-S h_j(\{q\})\}+o(ky).
+\end{equation}
+Here braces denote fractional part. At $y=o(k)$ the trivial
+bound $e\le C(y)=y(y-1)/2$ suffices. Passing to further
+subsequences selects a scale whenever needed.
+
+We use three further results from the companion papers, with
+their exact ranges indicated here.
+\begin{enumerate}
+\item Near a complete size $\binom kl$ with density bounded
+strictly above half, every optimizer within $o(n^{l-1})$ words
+in size is nested with a complete family on $k$ letters, by
+\cite[Theorem 3]{Rows}. In the interior of a binomial interval
+at density bounded strictly above half every optimizer is between
+the consecutive complete families, by \cite[Theorem 1]{Dense}.
+These statements are used for $l\ge3$. At a limiting tie the
+same local arguments apply to a shifted optimizer in a chosen
+orientation after the initial approximation of
+\cite[Section 2]{Dense}, as explained in \cite[Section 6]{Triples}.
+\item For $l\ge3$, at density bounded strictly above half and
+with $m=\binom xl$ for real $x$, $x\asymp n$, one has
+\begin{equation}\label{rounded}
+ 2M_l(n,m)=l(x-l)m-
+ \frac{(l-1)x^l}{(l-1)!}h_{l-1}(\{x\})+o(n^l).
+\end{equation}
+Indeed use the single orientation in the rounded comparison
+of \cite[Section 4]{Dense} after shifting. The interpolation
+slope of the complete scores from $b$ to $b+1$ is
+$(l+1)(b-l+1)$ in doubled units. Replacing linear interpolation
+by the smooth function costs $O(n^{l-1})$ by Taylor's theorem.
+The relative position in the interval differs from $\{x\}$ by
+$O(1/n)$, and \eqref{scale} on the link gives the stated loss.
+At either endpoint use continuity and the trivial degree bound
+on a vanishing part of a link. This proof includes density
+tending to one.
+\item At the subquadratic scale $y=o(k^2)$ in every fixed
+rank $r\ge3$, the unweighted problem is ordinary lexicographic
+by \cite{Quadratic}. For the exterior score we use the two
+graph upper bounds of \cite[Theorem 2]{Frequency}, explained
+in Section 5 below.
+\end{enumerate}
+
+\section{Concentration at the first order}
+In Sections 3--5 we work at ranks $r=j+b$ with $b\ge2$.
+Write $U$ for either $M_r(k,y)$ or $P_r(k,d,y)$ and
+$\sigma$ for the corresponding score of a family. A row is
+specified by $b$ fixed letters, the core. It consists of all
+extensions by $j$ inner letters. In the unweighted case the
+core is inner. In the exterior case we only use rows having
+exactly one exterior letter in their core. A word with just
+one exterior letter is called pure.
+
+\begin{lemma}\label{coarse}
+Assume $j\ge2$, $y=\Omega(k^j)$, $y=o(k^{j+1})$. Take a
+maximizer.
+\begin{enumerate}
+\item Some row contains $\Omega(k^j)$ members.
+\item If $q\to\infty$ the family differs by $o(y)$ words
+from the union of $Q=(1+o(1))q$ distinct rows.
+\item In the exterior case any family of size $v=o(k^{j+1})$
+in which each exterior letter occurs at most $S/4$ times
+satisfies $2\Phi\le(j-\xi)kv$ for some $\xi=\xi(r,j)>0$
+eventually.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+A lower bound for $U$ is $M_{j+1}(k-b+1,y)$, by fixing
+$b-1$ letters, including one exterior letter if necessary
+(and then ignoring one additional inner letter). Its doubled
+value is $jk(y-S h_j(\{q\}))+o(ky)$ by \eqref{scale}.
+Here and below ground size changes of $O(1)$ in this formula
+are justified by continuity at bounded $q$ and the negligible
+relative contribution of the periodic term at diverging $q$.
+
+We detail the accounting needed from the extraction in
+\cite[Section 3]{Dense}. Take \emph{all} $b$-sets occurring
+in at least $\delta S$ words, with $\delta$ tending to zero
+sufficiently slowly. There are $O(q/\delta)$ of them, so
+words on two such sets number $O((q/\delta)^2 k^{j-1})=o(y)$.
+Discard them. Edges between the resulting pieces or to the
+unassigned family cost $O_r((q/\delta)y)=o(ky)$ since a
+word missing a fixed set has at most $r$ neighbors containing
+it. Measure savings from $jk$ per word in the doubled score,
+in units $kS$. The following lower bounds have total error
+$o(q)$, by choosing $\delta$ to tend to zero slowly compared
+with the uniform dense errors.
+\begin{itemize}
+\item In the unweighted case a piece of size $uS$ saves
+$j h_j(u)$ by the dense bound. The unassigned family saves
+its size divided by $S$. Indeed all but $o(y)$ words there
+have at most $j-1$ directions with line length at least
+$\eta k$, for any fixed $\eta>0$, by the active-line argument
+of \cite[Section 3]{Dense}. Let $\eta\downarrow0$.
+\item In the exterior case a piece with one exterior letter
+in its core saves $j h_j(u)$ on its $uS$ pure extensions.
+With more exterior letters in the core there is an additional
+saving $2u$ on the $uS$ extensions by inner letters. For an
+inner core set $u=0$. In each case the other $vS$ extensions,
+which use an exterior letter beyond the core, save at least
+\[
+ g(v)=(j+2)v-j\big((1+v)^{1+1/j}-1\big).
+\]
+Indeed the edges on those extensions and their contacts with
+the inner link or the complete family are bounded by the
+increment on adjoining them to a complete inner $j$-slice.
+The starting density is at least $a_r^j+o(1)>1/2$. This
+is the mixed estimate in \cite[Section 3]{Dense}. We have
+$v\le a_r^{-j}-1+o(1)<1$, and $g(v)>j h_j(v)$ for $v>0$
+by strict concavity of the derivative of $x^{1+1/j}$,
+integrated from $1-v$ to $1+v$. The unassigned family again
+saves its size divided by $S$, by the unassigned-word bound
+of the same proof, after subtracting twice the base contact
+allowance.
+\end{itemize}
+
+Both $j h_j(x)/x$ and $g(x)/x$ tend to one at zero. The
+first is positive on $(0,1)$, the second is bounded below
+by a positive constant throughout the allowed range.
+Consequently if $q\to\infty$, the lower construction permits
+total savings only $o(q)$. All but $o(y)$ words must lie on
+the specified rows of occupancy $1-o(1)$, using a slowly
+decreasing tolerance. This proves part 2 and part 1 in this
+case. The same bounds give part 3 for $v=\Omega(k^j)$
+since all pure occupancies are at most $1/4$. For $v=o(k^j)$
+apply the exterior bound of \cite[Section 3]{Dense} at the
+smaller scale, obtaining $2\Phi\le(j-1+o(1))kv$.
+
+If $q$ tends to a finite positive limit, suppose all the
+specified row occupancies tend uniformly to zero. A mixed
+piece of positive limiting size is impossible. Indeed the
+savings already sum to at least $j h_j(\{q\})-o(1)$ by
+subadditivity of the periodic extension of $h_j$ (concavity,
+symmetry and zero endpoint values), and such a piece gives
+a strict extra saving. The same argument excludes any
+positive limiting inner-extension piece with a multiply
+exterior core. Thus the savings are at least $q-o(1)$,
+strictly more than allowed since $j h_j(\{q\})<q$.
+This proves part 1.
+\end{proof}
+
+\section{Concentration at the second order}
+We first record a degree estimate for small error families
+$D$ of size $v$ in $J(w,r)$, $w=k+O(q)$. Namely,
+\begin{equation}\label{spec}
+ 2e(D)\le \big(jk+O_r(1+q+v/k^j)\big)v .
+\end{equation}
+For completeness, span the indicators of containing a given
+$i$-set to form the nested spaces $V_i$. The adjacency operator
+on such an indicator equals
+\[
+ [r(w-r)-i(w-i+1)]\mathbf1_I+
+ (r-i+1)\sum_{a\in I}\mathbf1_{I-\{a\}},
+\]
+by testing a word missing zero, one or more specified letters.
+Thus on $V_{b-1}^\perp$ its largest eigenvalue is at most
+$r(w-r)-b(w-b+1)$, by self-adjointness and $V_r$ being the
+whole space. The projection onto $V_{b-1}$ has constant
+diagonal at most $\binom{w}{b-1}/\binom wr$ by symmetry.
+Every entry is bounded in absolute value by the same number
+by Cauchy--Schwarz. This bounds the projected squared norm of
+$\mathbf1_D$ by $O_r(v^2/k^{j+1})$, giving \eqref{spec}.
+
+\begin{lemma}\label{dominant}
+If $j\ge2$ and $\sqrt k\ll q=o(k)$, with $\ll$ here meaning
+$q/\sqrt k\to\infty$, then some letter belongs to
+$(1-o(1))y$ words of every optimizer, allowing the letter to
+depend on the optimizer. In the exterior case, if this letter
+is exterior we may count just the pure words through it.
+\end{lemma}
+
+\begin{proof}
+A lower bound, in doubled units, is
+\begin{equation}\label{secondlo}
+ jk y+(j+2)\binom{\lfloor q\rfloor}2 S+o(q^2 S).
+\end{equation}
+Indeed use the construction in Lemma~\ref{coarse} and fill
+successive stars at rank $j+1$ on $k'=k-O(1)$ letters.
+After $i$ stars each word of the next full star contributes
+$j(k'-j-1-i)+2(j+1)i$ on average, counting all edges back
+twice. The capacities are $(1+o(1))S$ for $i=O(q)$ and the
+last incomplete star costs $O(kS)=o(q^2S)$ in the estimate.
+
+Let $\RR$ be the union in Lemma~\ref{coarse}. Write $p$ for
+the number of unordered core pairs differing by one inner
+exchange, $z$ for pairs differing by an exterior exchange
+($z=0$ in the unweighted case). We will show
+\begin{equation}\label{secondhi}
+ 2U\le jk y+(j+2)(p+z)S+o(q^2 S).
+\end{equation}
+
+\paragraph{The union itself.}
+Assign each word to one containing row. Its degree within
+that row is at most $jk$. For each other row with a core
+differing from the owner by at least two exchanges, only
+$O_r(S/k)$ words of the owning row can reach it, since
+one new specified letter must already be present. Even on
+the intersection, of size $O_r(S/k^2)$, the additional
+degree is at most $O_r(k)$. Off the intersection a word has
+at most $r$ neighbors there. For a pair differing by one
+inner exchange, off the intersection at most one neighbor
+in the other row is outside the owning row, obtained by
+swapping the differing letters. On the intersection the
+extra degree is at most $k$, since a specific letter must
+leave. Its size is at most $jS/k$, and each word there is
+charged for this pair at most once by ownership. This gives
+$(j+2)S$ per pair. For an exterior exchange the rows are
+disjoint and the two directions of the matching contribute
+at most $2S$. Consequently
+\[
+ 2e(\RR)\le jk|\RR|+((j+2)p+2z)S+o(q^2 S).
+\]
+Deleting words to leave $D_0=Y\cap\RR$ for our optimizer $Y$
+preserves the bound with $|D_0|$ in place of $|\RR|$ since
+each deleted word had original degree at least $j(k-r)$,
+and $O(y)=o(q^2 S)$. In the unweighted case every other word
+has at most $rQ$ contacts with $\RR$. Its residual family
+has size $o(y)$, so \eqref{spec} proves \eqref{secondhi}.
+
+\paragraph{Trimming exterior labels.}
+In the exterior case let $L$ contain all exterior labels of
+the cores and those with at least $S/8$ occurrences in $Y$.
+Then $|L|=O(q)$. For the $o(y)$ words outside $A\cup L$
+(meaning words not wholly supported there), upper bound all
+their contacts with the rest and with $\cl A$ by contacts
+with the complete family on $A\cup L$. After subtracting
+the base allowance, their score is at most their exterior
+score relative to that larger ground set plus $|L|$ per
+word. By Lemma~\ref{coarse}, part 3, this gives at most $jk$
+per word in doubled units for large $k$.
+
+\paragraph{Words joining two rows.}
+Of the remaining words of $Y$ take as $W$ those with exactly
+two exterior labels $i,i'$ containing the union of two cores
+$I\cup\{i\},I\cup\{i'\}$, $I$ inner. Thus
+\[
+ |W|\le z\binom{k}{j-1}\le jzS/k .
+\]
+They have at most $2(c+1)$ contacts apiece with $D_0$, and pay
+$c$ in the score. Call all core letters and all of $L$ named.
+Apart from $O_r(q^3 k^{j-2})$ exceptions each word of $W$
+has precisely $b+1$ named letters, by choosing a defining
+pair and one extra named letter for the exceptions. Removing
+a named letter from a nonexceptional word forces another
+named letter to be added to stay in $W$. Therefore its degree
+there is at most $(j-1)k+O_r(q)$. The exceptional degrees
+contribute $O_r(q^3 k^{j-1})=o(q^2 S)$. Including contacts
+and penalty, the doubled contribution of $W$ is at most
+\[
+ jk |W|+(k+O_r(q))|W|+o(q^2 S)
+ \le jk |W|+jz S+o(q^2 S).
+\]
+
+\paragraph{All remaining supported words.}
+Their number is $o(y)$. Apply \eqref{spec} on $A\cup L$
+for internal edges. Contacts involving addition of a named
+letter are $O_r(q)$ per word. When adding an unnamed letter
+to reach $D_0$ or $W$, the removed letter must be exterior,
+since otherwise the original word already satisfied the
+membership condition of $\RR$ or $W$. A double exterior word
+can reach $D_0$ in one such direction with at most $c+1$
+contacts, covered up to one by its penalty. If it can do so
+in two, it contains the two exterior
+labels and at least $b$ specified inner letters from two
+distinct inner parts of cores, since it is outside $W$.
+This gives $O_r(q^2 k^{j-2})$ possibilities. A triple exterior
+word reaching $W$ this way contains a defining pair and an
+extra marked exterior letter, giving $O_r(q^3 k^{j-2})$
+possibilities. Charging $O_r(k)$ to each of these exceptions
+costs $o(q^2 S)$. This proves \eqref{secondhi}.
+
+Comparing \eqref{secondlo} and \eqref{secondhi}, almost every
+core pair is adjacent. Fix a core adjacent to all but $o(Q)$
+others. Group its neighbors by which of the $b$ letters
+leaves. Across two different groups only pairs with the
+same entering letter can be adjacent, hence $O_r(Q)$ pairs
+in total. Thus one group has $(1-o(1))Q$ elements. Their
+cores share $b-1\ge1$ letters, proving the lemma.
+\end{proof}
+
+\section{Reducing the rank of a sparse family}
+The main estimate of this section is
+\begin{equation}\label{sharp}
+ U\le M_{j+1}(k,y)+O_r(\sqrt k\,y)
+ \qquad (r\ge j+2,\ 0\le y=o(k^{j+1})).
+\end{equation}
+We will also need its exact alternatives in the first
+nontrivial rank. Use $l=j+1$, $V_w=\binom wl$ and
+$E_w=l(w-l)V_w/2$. When $r=l+1$, define
+\begin{equation}\label{AG}
+ A_k(y)=M_l(k,y),\qquad
+ G_{k,N}(y)=M_l(N,V_{k-1}+y)-E_{k-1}-(k-l)y.
+\end{equation}
+Here $A_k$ denotes a numerical function. The inner ground set
+continues to be denoted by $A$. Take $k/N\to\beta$ with
+$a_l<\beta<a_r$. The larger ground size $N$ lets us bound
+the value of a construction even when it needs too many
+exterior letters.
+
+\begin{theorem}\label{reduction}
+Estimate \eqref{sharp} holds for $j\ge1$. Suppose in addition
+$j\ge2$, $r=j+2$, $q/\sqrt k\to\infty$ and $q=o(k)$.
+Then
+\begin{align}
+ M_r(k,y)&=M_l(k-1,y),\label{down}\\
+ A_k(y)\le P_r(k,d,y)&\le\max\{A_k(y),G_{k,N}(y)\}.
+ \label{up}
+\end{align}
+In \eqref{down} every optimizer has a common letter.
+If $d=\Omega(k)$ and the fractional part of $x_+$ given by
+$\binom{x_+}l=V_{k-1}+y$ stays away from zero and one, the
+upper bound in \eqref{up} is attained. In this last case
+every exterior optimizer consists of pure words through one
+exterior letter, or all its words contain an inner letter.
+\end{theorem}
+
+\begin{proof}
+Induct on $j$, and within each scale on $r$. All bounds with
+little-oh hypotheses are sequential. We use the elementary
+uniformity principle that a bound with a fixed constant
+holding eventually on every sequence with $y/k^h\to0$
+and $\liminf k/(k+d)\ge a_r$ holds eventually with
+$y/k^h\le\delta$, $k/(k+d)\ge a_r-\delta$ for some fixed
+$\delta>0$. Otherwise take violations with $\delta\to0$.
+The same applies with an additional ratio tending to infinity,
+using a sufficiently large threshold. A sequential big-oh
+bound has a uniform constant by the same diagonal argument.
+
+\paragraph{The first scale.}
+For $j=1$ the unweighted case follows from \cite{Quadratic}.
+In the exterior case let $B=k-r+2$. Then $d\le B/3$ eventually.
+By \cite[Theorem 2]{Frequency}, $U$ is at most the larger of
+$L_B(y)$, the lexicographic graph score on $B+1$ letters, and
+$G_B(y)$, the quasi-complete graph score at $\binom B2+y$
+less the score of the $B$-clique and $(B-1)y$.
+For $y\ge B^{3/2}$ the difference $G_B-L_B$ is bounded above
+by $O(B^2)$ by the Taylor comparison in \cite[Section 6]{Frequency}
+(the smooth cubic term is negative and dominates its higher
+powers). For $y\le B^{3/2}$ both differ by $O((1+y/B)y)$
+from
+\[
+ \lfloor y/B\rfloor\binom B2+\binom{y\bmod B}2 .
+\]
+Indeed the successive row lengths are $B-i$ and $B+i$,
+starting at $i=0$. Each contributes the pairs within the
+row plus $O(i)$ per word from earlier rows after the base
+subtraction. Changing lengths to $B$ moves at most
+$O((y/B)^2)$ places for $y\ge B$, at cost $O(B)$ each,
+and below $B$ there is no change. This proves \eqref{sharp}
+since $L_B(y)\le M_2(k,y)$.
+
+\paragraph{A first bound at scale $j\ge2$.}
+For $y=o(k^j)$ use \eqref{sharp} at scale $j-1$ and
+$M_j(k,y)\le M_{j+1}(k,y)+O(y)$, by \eqref{dim} and
+attaching a fixed letter. Thus for all $y\le\delta k^j$
+with some sufficiently small fixed $\delta$ we already have
+\eqref{sharp}. We first prove the weaker bound
+\begin{equation}\label{loose}
+ U\le M_l(k,y)+O_r((\sqrt k+q)y).
+\end{equation}
+Above the small threshold use Lemma~\ref{coarse} to peel off
+the family through one letter, taking only pure words through
+one exterior letter in the exterior problem. Its size $s$
+is at least $\delta' k^j$ with $\delta'>0$ uniform by part 1
+and the diagonal argument. Put $t=y-s$. In the unweighted
+problem the bound is
+\[
+ M_{r-1}(k-1,s)+M_r(k-1,t)+rt,
+\]
+since a word avoiding the letter has at most $r$ contacts.
+In the exterior problem enlarge $A$ by this letter and obtain
+\begin{equation}\label{peel}
+ M_{r-1}(k,s)+P_r(k+1,d-1,t)+t
+\end{equation}
+as an upper bound. Indeed all contacts of remaining words with
+the complete family and the peeled words are bounded by those
+with the enlarged complete family. If $d=1$ then $t=0$ and
+we take the empty remainder to have value zero.
+
+Continue with an optimizer for the remainder until the small
+threshold applies. This takes $O(1+q)$ steps since over that
+many steps ground sizes change by $o(k)$ and each step
+removes at least a constant times $k^j$ words. The lower
+rank terms satisfy \eqref{sharp} by induction or are already
+of rank $l$. Change ground sizes back to $k$ at cost
+$O_r(1+q)$ per word by \eqref{dim}, and add by \eqref{super}
+to prove \eqref{loose}.
+
+It remains to consider $q/\sqrt k\to\infty$. If $r>j+2$,
+we can instead peel at the letter of Lemma~\ref{dominant}.
+For an inner letter in the exterior case the bound is
+\begin{equation}\label{innerpeel}
+ P_{r-1}(k-1,d,s)+P_r(k-1,d,t)+rt.
+\end{equation}
+Here the penalty on the link is unchanged, and the one on the
+remainder can only decrease. The lower rank satisfies its
+density condition since $a_{r-1}<a_r$. In all three versions
+the remainder is at most half the size, uniformly once
+$q\ge C\sqrt k$ for a sufficiently large $C$ in our range.
+Use \eqref{loose} on the final remainder. There are $O(\log k)$
+steps and the cost of the ground changes is absorbed in
+\eqref{sharp}. This settles all the induction steps above
+$r=j+2$ once that first rank is proved.
+
+\paragraph{Insertion in the unweighted problem.}
+Now $r=j+2$, $s=y-t$, $0<t=o(y)$, $q/\sqrt k\to\infty$.
+For $w=k$ or $k-1$ we claim
+\begin{equation}\label{gain}
+ M_l(w,y)\ge M_l(w,s)+M_l(w,t)+(1-o(1))qt .
+\end{equation}
+By applying the nesting results in Section 2 to the
+complement, an optimum at $s$ consists of $p=(1+o(1))q$
+full stars and a remainder on the other $w-p$ letters, or
+of that union of stars with $o(S)$ holes. Indeed the
+successive capacities are $(1+o(1))S$, and we may pass to
+a subsequence on which the relative position in the step
+converges. In the first description the induced score of
+the remainder is optimal because each word there has $lp$
+contacts with the stars. Increase its size by $t$ using
+\eqref{super}. In the second description insert an optimum
+of size $t$ on the other letters after a random permutation.
+The expected lost contacts per word due to holes are at most
+$l w\,o(S)/\binom{w-p}l=o(1)$ by averaging over inserted
+words. In both instances the cost of working on the smaller
+ground is at most $(l-1+o(1))pt$ by \eqref{dim}. Subtraction
+from $lpt$ proves \eqref{gain}.
+
+Use the dominant letter in the unweighted problem. With
+$w=k-1$ the score is at most
+\[
+ M_l(w,s)+M_l(w,t)+O_r((\sqrt k+t/k^j)t)
+\]
+by \eqref{loose}. This contradicts \eqref{gain} unless $t=0$.
+The full value in \eqref{down} is attained by attaching one
+letter. Likewise when the dominant letter is exterior, take
+its pure words as the peeled family and use \eqref{peel},
+\eqref{loose} and \eqref{dim} to get the same bound at $w=k$.
+Again $t=0$, with $A_k(y)$ always attainable.
+
+\paragraph{Insertion through an inner letter.}
+Suppose instead an inner letter is dominant in the exterior
+case. Choose $N_1$ with $k/N_1\to\beta_1$ for
+$\beta<\beta_1<a_r$. Combining the link through that letter
+with the complete inner link on $k-1$ letters and using
+$k+d-1\le N_1$, \eqref{innerpeel} gives
+\begin{equation}\label{innerupper}
+ U\le G_{k,N_1}(s)+M_l(k,t)+O_r((\sqrt k+t/k^j)t).
+\end{equation}
+We will use
+\begin{equation}\label{othergain}
+ G_{k,N}(y)\ge G_{k,N_1}(s)+M_l(k,t)+(1-o(1))qt
+\end{equation}
+when $t>0$. Allowing extra letters here avoids assuming any
+unused letters in an optimizer on a prescribed ground set.
+
+First construct $t$ words at rank $l$ on $k$ letters covered
+by $p=O(1+t/S)$ letters (each word meets the covering set)
+with at least $M_l(k,t)-O_r(\sqrt k\,t)$ edges. For $t=o(S)$
+apply \eqref{sharp} at scale $j-1$ and \eqref{dim} to put
+them through one letter. Otherwise pass to a subsequence
+with $t=\Omega(S)$. As in the proof of \eqref{gain}, apply
+the dense and near-complete results to an optimal complement.
+At a limiting interior position the optimizer of size $t$
+is contained in a union of $O(1+t/S)$ stars. At an endpoint
+it is contained in such a union or contains a union of
+full stars with $o(S)$ words left over. In this last case
+replace that remainder on the unused letters by the one-letter
+construction just given. The contacts with all full stars
+are unchanged. This proves the assertion.
+
+On the first $N_1$ letters take an optimizer $X$ of size
+$V_{k-1}+s$. By the same nesting results it differs in
+$O(S)$ words from a complete family on $w$ letters with
+$w=k-1+(1+o(1))q$. Send the $p$ covering letters to distinct
+fresh letters among the remaining $N-N_1=\Omega(k)$, and
+the others by a random injection into those $w$ letters.
+The image is disjoint from $X$. Words using just one fresh
+letter would have $w-l+1$ contacts each with the complete
+family. The expected loss per such word from its missing
+members is $O_l(wS/\binom wl)=O_l(1)$ since its $l-1$ old
+letters are uniform. Words using two or more fresh letters
+are absent when $t=o(S)$, and otherwise number at most
+$O_l(p^2 k^{l-2})$. Their lost contacts number at most
+$O_l((1+t/S)t)$ since $t=\Omega(S)$ in this case.
+After subtracting $(k-l)t$ from the new contacts the gain
+is at least $(1-o(1))qt$, even after the construction cost.
+This proves \eqref{othergain}.
+
+Thus \eqref{innerupper} gives a strict upper bound below
+$G_{k,N}(y)$ for $t>0$, and the weak one for $t=0$.
+This proves \eqref{up}. When the stated fit and fractional
+part assumptions hold, a rank $l$ optimizer on $N$ letters
+at $V_{k-1}+y$ lies between consecutive complete families
+by \cite{Dense}. It can be placed on $k+d-1$ letters
+containing the specified complete inner family on $k-1$
+letters, since $x_+=k+o(k)$ and $x_+\ge k-1$.
+Attach the dominant inner letter to the new words. Their
+exterior score is exactly $G_{k,N}(y)$ since the base
+contact allowance is $k-l$. This proves attainment and
+the asserted structure. We used the larger ground only
+for an upper bound when this fit is unavailable.
+
+\paragraph{Finishing the induction.}
+The comparison proved immediately below gives
+$G_{k,N}(y)-A_k(y)\le O_r(kS)$, which is $O_r(\sqrt k\,y)$
+in the remaining range. Together with \eqref{down} this
+completes the first rank and hence the induction.
+\end{proof}
+
+\section{The two rounded profiles}
+Take $r=j+2$, $j\ge2$ and $l=j+1$. For $y=o(k^l)$ put
+\[
+ V_{x_-}=V_k-y,\qquad V_{x_+}=V_{k-1}+y,\qquad
+ q=y/S,\qquad u=q/k^{2/3}
+\]
+using the real roots at least $l-1$.
+\begin{lemma}\label{comparison}
+Along any such sequence,
+\[
+ \frac{2(G_{k,N}(y)-A_k(y))}{jkS}=
+ h_j(\{x_-\})-h_j(\{x_+\})-\frac r3 u^3+o(1+u^3).
+\]
+\end{lemma}
+\begin{proof}
+Write $T(V_x)=l(x-l)V_x$. By complementation for $A_k$,
+the smooth part of the doubled difference in \eqref{rounded}
+is
+\begin{align*}
+ &T(V_{k-1}+y)-T(V_{k-1})-T(V_k-y)+T(V_k)\\
+ &\hspace{35mm}{}-2(k-l)y-2l(k-l)y .
+\end{align*}
+For $x\sim k$ the derivative $T'(V_x)$ is
+$(l+1)(l!V_x)^{1/l}+O_l(1)$ by the binomial polynomial.
+Replacing the starting volumes in both increments by
+$k^l/l!$ changes this derivative estimate by $O_l(1)$
+throughout, by the mean value theorem. Thus with $v=lq/k$
+the displayed expression equals
+\[
+ \frac{k^{l+1}}{(l-1)!}
+ \left((1+v)^{1+1/l}-(1-v)^{1+1/l}-2(1+1/l)v\right)+O_l(y).
+\]
+The cubic coefficient inside the parentheses is
+$-(l+1)(l-1)/(3l^3)$ and the remainder is $O_l(v^5)$.
+Divide by $jkS$. The rounding terms from \eqref{rounded}
+give the displayed difference of $h_j$ values up to $o(1)$,
+since $x_\pm/k\to1$. This proves the formula. Its proof
+uses only Section 2.
+\end{proof}
+
+\begin{lemma}\label{count}
+For $1\le y\le 2 S k^{2/3}$, the number of strict wins
+$G_{k,N}(y)>A_k(y)$ is $(d_r+o(1))k^{r-4/3}$. Restricting
+to $\{x_+\}\in[\gamma,1-\gamma]$ gives a coefficient tending
+to $d_r$ as $\gamma\downarrow0$. No strict wins occur along
+sequences with $2 S k^{2/3}<y=o(k^l)$ for large $k$.
+\end{lemma}
+\begin{proof}
+The last assertion follows from Lemma~\ref{comparison} and
+$0\le h_j\le1$. On any interval $0<c\le u\le C<\infty$,
+the pair of fractional parts of $x_-,x_+$ becomes uniform
+on the unit square jointly with uniform $u$ on that interval.
+Here are details. In the variable $q$ we have
+\[
+ \frac{dx_\pm}{dq}=\pm1-jq/k+O(1/k+q^2/k^2),\qquad
+ \frac{d^2x_\pm}{dq^2}=O(1/k).
+\]
+These follow by implicit differentiation of the binomial
+polynomial, using $x_\pm=k\pm q+O(1+q^2/k)$.
+For fixed integers $a,b$ not both zero the derivative of
+$ax_-+bx_+$ is bounded away from zero if $a\ne b$, and
+has absolute value of order $k^{-1/3}$ if $a=b$. In the
+latter case integration by parts on the interval of length
+of order $k^{2/3}$ gives an integral of the exponential
+with frequency $2\pi$ bounded by $O(k^{1/3})$, including
+the integral of the second derivative divided by the squared
+first derivative. The first case gives $O(1)$. The grid
+in $q$ has spacing $1/S$ and bounded phase derivative, so
+the normalized sum differs from the normalized integral
+by $o(1)$. Apply the Fourier criterion on each subinterval.
+
+The equality boundary $h_j(v)-h_j(w)=ru^3/3$ has volume
+zero by integrating first in $u$. Lemma~\ref{comparison}
+therefore permits using the limiting strict inequality to
+count wins. Let $c\downarrow0$, costing at most $cSk^{2/3}+1$
+places. Integrating in $u$ first on $[0,2]$ gives precisely
+the integral in \eqref{constants}, since
+$Sk^{2/3}=k^{r-4/3}/j!$. Excluding the stated strips from
+the unit square changes that integral by $O_r(\gamma)$.
+\end{proof}
+
+\section{Counting bad sizes}
+\begin{proof}[Proof of Theorem~\ref{main}]
+At rank three use \cite[Theorem 1 and Section 6]{Frequency},
+including the interior restriction there. Indeed
+$h_1(v)=v(1-v)$, so $d_3$ is the constant in that proof
+by the substitution $|1-2v|,|1-2w|$. Suppose the theorem
+known at rank $l=r-1\ge3$. Use the notation of Section 6
+and write $B_k=\binom kr$.
+
+\paragraph{Upper bound.}
+Fix $\eta>0$. We claim that every bad size eventually has,
+in one of its complementary orientations, the form
+$B_k+y$, $k\ge(a_r-\eta)n$, $0\le y<V_k$, with at least
+one of the following properties:
+\begin{enumerate}
+\item $y$ is bad at rank $l$ on $k$ letters,
+\item $\min(y,V_k-y)\le S k^{7/12}$,
+\item $y\le 2 S k^{2/3}$ and $G_{k,N}(y)>A_k(y)$.
+\end{enumerate}
+Here take $N=\lfloor k/\beta\rfloor$ with fixed
+$a_l<\beta<a_r$.
+
+Otherwise take a violating sequence. Shift an optimizer and
+choose the orientation of its initial complete approximation
+as in Section 2, passing to subsequences. Then
+$k/n$ has limit at least $a_r$. At a limiting interior
+position the optimal value comes from a single rank $l$
+link. A signed optimum at $y$ there extends by preferring
+zero first on the unused exterior letters and then at the
+link letter. Thus property 1 holds. At an endpoint the
+family is nested by the local argument of \cite{Rows}.
+At the upper end it is a complete family on $k+1$ letters
+with $s=V_k-y=o(k^l)$ words deleted. Unless property 2
+holds, \eqref{down} says the optimum for the deleted family
+is $M_l(k,s)$ by using a single letter. Complementing in
+this link gives the single-link value at $y$, forcing
+property 1. At the lower end $y=o(k^l)$ and unless
+property 2 holds, \eqref{up} applies. If $G_{k,N}(y)\le
+A_k(y)$ a single link again suffices. Otherwise
+Lemma~\ref{count} gives property 3. This proves the claim.
+
+The three terms per interval are bounded by
+$(\lambda_l+o(1))k^{r-4/3}$, $o(k^{r-4/3})$, and
+$(d_r+o(1))k^{r-4/3}$ respectively. Sum, allowing a factor
+two for the orientations, and let $\eta\downarrow0$.
+This gives the upper coefficient in \eqref{constants}.
+
+\paragraph{Lower bound.}
+Use $a_r+\eta\le k/n\le1-\eta$. For any fixed
+$\delta>0$ count all bad link sizes with
+$\delta V_k\le y\le(1-\delta)V_k$. Theorem 1 of
+\cite{Dense} implies badness at $B_k+y$, since restricting
+a signed optimizer to the link would give an optimal signed
+link by fixing coordinates. By the induction hypothesis
+these give coefficient approaching $\lambda_l$ per interval
+as $\delta\downarrow0$.
+
+Also use the strict wins of Lemma~\ref{count} with
+$\{x_+\}\in[\gamma,1-\gamma]$ and $y>S k^{7/12}$.
+These are disjoint from the preceding sizes for large $k$.
+Nesting holds for every optimizer by \cite{Rows}, and the
+fit condition in Theorem~\ref{reduction} holds. Thus in
+each optimizer all the $y$ exterior words contain some
+inner letter $a$, since a single pure link loses strictly.
+
+Suppose this optimizer were signed. With at least two
+remaining exterior letters a zero preference must delete an
+exterior position, since $y<V_k$ and all $B_k$ inner words
+are present. With just one exterior letter the single link
+already loses. A one preference fills its entire star since
+$B_k$ has order $n^r$. This cannot be at an exterior letter,
+which would add at least $V_k$ words, or at an inner letter
+other than $a$, since some added words would miss $a$.
+At $a$ the star contains every added word. Thus for the
+remaining number $D$ of exterior letters we would have
+$y=V_{k-1+D}-V_{k-1}$, contrary to the fractional part
+restriction. This proves badness for these wins.
+
+Count also complements, with no overlap and with all counted
+densities bounded away from zero and one for fixed $\eta$.
+Sum the two contributions, first letting $\delta,\gamma$
+decrease to zero and then $\eta\downarrow0$. The coefficient
+is at least
+\[
+ 2(\lambda_l+d_r)\int_{a_r}^1 x^{r-4/3}\,dx=\lambda_r.
+\]
+This proves the asserted limit and the density restriction
+simultaneously.
+\end{proof}
+
+\section{Checks and scope}
+The following are outward bounds from \href{https://github.com/Kohze/kleitman-west-fixed-rank-frequency/blob/v1.0.0/checks/allfreq.py}{\texttt{allfreq.py}}
+for the coefficients in \eqref{constants}, conditional on
+the written counting theorem.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Rank & Lower bound for $\lambda_r$ & Upper bound for $\lambda_r$ &
+ Lower bound for $d_r$\\
+\midrule
+3 & 0.06815 & 0.06894 & 0.19755\\
+4 & 0.03697 & 0.03740 & 0.07598\\
+5 & 0.01183 & 0.01197 & 0.02097\\
+6 & 0.00277 & 0.00281 & 0.00453\\
+7 & 0.000518 & 0.000525 & 0.000803\\
+8 & 0.0000810 & 0.0000820 & 0.000121\\
+9 & 0.0000108 & 0.0000111 & 0.0000158\\
+\bottomrule
+\end{tabular}
+\end{center}
+By symmetry fold each argument of $h_j$ into $[0,1/2]$.
+Concavity and symmetry imply monotonicity there. Use opposite
+corners of each cell on a $400$ by $400$ grid to bracket
+the positive difference, allowing two units for the error
+in each height at scale $10^{12}$. Indeed each of the two
+expressions for the height subtracts a power from its base.
+Rounding both down to integer units and subtracting one
+extra unit gives a lower bound within two units. Use checked
+integer roots for the powers, propagate rational bounds and
+use $2(1-a_r^{\nu_r})=2-2^{1/(3r)}$.
+
+The same script checks $140$ choices of parameters in ranks
+four to six, counting actual adjacencies for the two full-row
+models, including contacts of double exterior words with
+both rows. Lean 4.34.1 checks $19$ declarations in
+\href{https://github.com/Kohze/kleitman-west-fixed-rank-frequency/blob/v1.0.0/lean/AllFrequency.lean}{\texttt{AllFrequency.lean}}, covering selected spectral
+identities, degree accounting, insertion and polynomial
+calculations. These checks do not formalize the concentration,
+limiting arguments or the full theorems. No bound uniform in
+rank or explicit threshold dimension is asserted.
+
+No priority claim is made.
+
+\section*{Sources and verification}
+The \href{https://github.com/Kohze/kleitman-west-fixed-rank-frequency/releases/tag/v1.0.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-fixed-rank-frequency/blob/v1.0.0/The-Frequency-of-Signed-Order-Failures-at-Every-Fixed-Rank.tex}{\LaTeX{} source},
+\href{https://github.com/Kohze/kleitman-west-fixed-rank-frequency/blob/v1.0.0/README.md}{reproduction instructions}, numerical evidence and a
+\href{https://github.com/Kohze/kleitman-west-fixed-rank-frequency/blob/v1.0.0/checks/replay.py}{Lean replay script}. The
+\href{https://github.com/Kohze/kleitman-west-fixed-rank-frequency/blob/v1.0.0/evidence/lean.txt}{kernel log} records the checks of selected
+declarations. The main theorems rely on the written proofs.
+
+\section*{Generative AI disclosure}
+OpenAI Codex contributed substantially to the mathematical development, checking, literature search, writing, formalization and numerical tests. This preprint awaits independent mathematical and author review.
+
+\begin{thebibliography}{9}
+\bibitem{AK} R. Ahlswede and G. O. H. Katona,
+\href{https://real.mtak.hu/21103/1/paper_37.pdf}{\emph{Graphs with
+maximal number of adjacent pairs of edges}}, Acta Math. Acad.
+Sci. Hungar. \textbf{32} (1978), 97--120.
+\bibitem{Dense} R. Gounder and S. Schmidt, \emph{Exact recursion
+at positive density in the Kleitman--West problem}, companion
+preprint, 30 December 2026.
+\bibitem{Rows} R. Gounder and S. Schmidt, \emph{Repeated failures
+of signed orders at positive density}, companion preprint,
+30 December 2026.
+\bibitem{Triples} R. Gounder and S. Schmidt, \emph{The Kleitman--West
+problem for triples}, companion preprint, 30 December 2026.
+\bibitem{Frequency} R. Gounder and S. Schmidt, \emph{How often
+signed orders fail for triples}, companion preprint, 30 December
+2026.
+\bibitem{Quadratic} R. Gounder and S. Schmidt,
+\href{https://github.com/Kohze/kleitman-west-uniform-quadratic-range/releases/tag/v1.0.0}{\emph{The Kleitman--West problem in a uniform quadratic range}},
+preprint, version 1.0.0, 30 December 2026.
+\bibitem{Zeng} J. Zeng, \emph{Uniform asymptotics for the Kleitman--West
+problem}, \href{https://arxiv.org/abs/2611.05162}{arXiv:2611.05162}.
+\end{thebibliography}
+\end{document}
